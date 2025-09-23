@@ -11,6 +11,7 @@ public class playercontroller : MonoBehaviour
     [Header("Movimiento")]
     public float speed = 5f;
     public float jumpForce = 5f;
+    public float velocidadSprint = 10f;
 
     void Start()
     {
@@ -40,6 +41,26 @@ public class playercontroller : MonoBehaviour
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
             Debug.Log("Saltando...");
         }
+
+        //Correr con shift
+        if (Input.GetKey(KeyCode.LeftShift))
+        {
+            rb.linearVelocity = new Vector2(move * velocidadSprint, rb.linearVelocity.y);
+            // Debug.Log("Corriendo...");
+        }
+        //Agacharse con ctrl
+        if (Input.GetKey(KeyCode.LeftControl))
+        {
+            rb.linearVelocity = new Vector2(move * (speed / 2), rb.linearVelocity.y);
+            // Debug.Log("Agachandose...");
+        }
+
+        //  //Correr con shift 
+        //         if (Input.GetKey(KeyCode.LeftShift))
+        // {
+        //     rb.linearVelocity = new Vector2(move * speed * 2, rb.linearVelocity.y);
+        //     Debug.Log("Corriendo...");
+        // } 
     }
 
 }
